@@ -1,0 +1,180 @@
+{
+    "name": "Sapper",
+    "configuration-version": 1,
+    "roller-radius": 50,
+
+    "height": 1600,
+    "width": 1600,
+
+    "spawnPoint": {
+        "x": 220,
+        "y": 240
+    },
+
+    "exitPoint": {
+        "x": 1450,
+        "y": 940,
+        "exitRadius": 60,
+        "activeRadius": 30
+    },
+
+    "keys": [
+        { "x": 1360, "y": 260 },
+        { "x": 735, "y": 705 },
+        { "x": 245, "y": 1430 },
+        { "x": 1420, "y": 1420 }
+    ],
+
+    "obstacles": [
+        {
+            "x": 905,
+            "y": 115,
+            "radius": 65,
+            "type": "obstacle-circle"
+        },
+        {
+            "x": 1185,
+            "y": 545,
+            "radius": 75,
+            "type": "obstacle-circle"
+        },
+        {
+            "x": 665,
+            "y": 905,
+            "radius": 65,
+            "type": "obstacle-circle"
+        },
+        {
+            "x": 525,
+            "y": 1285,
+            "radius": 75,
+            "type": "obstacle-circle"
+        },
+        {
+            "x": 110,
+            "y": 670,
+            "width": 70,
+            "height": 290,
+            "type": "obstacle-rectangle"
+        },
+        {
+            "x": 560,
+            "y": 525,
+            "width": 300,
+            "height": 140,
+            "type": "obstacle-rectangle"
+        },
+        {
+            "x": 930,
+            "y": 630,
+            "width": 280,
+            "height": 120,
+            "angle": 28,
+            "type": "obstacle-rectangle"
+        },
+        {
+            "x": 1420,
+            "y": 690,
+            "width": 260,
+            "height": 90,
+            "angle": -28,
+            "type": "obstacle-rectangle"
+        },
+        {
+            "x": 225,
+            "y": 1205,
+            "width": 260,
+            "height": 110,
+            "angle": -32,
+            "type": "obstacle-rectangle"
+        },
+        {
+            "x": 835,
+            "y": 1320,
+            "width": 110,
+            "height": 400,
+            "type": "obstacle-rectangle"
+        },
+        {
+            "x": 1370,
+            "y": 1170,
+            "width": 270,
+            "height": 100,
+            "type": "obstacle-rectangle"
+        },
+        {
+            "x": 1480,
+            "y": 260,
+            "width": 100,
+            "height": 360,
+            "damage": true,
+            "type": "obstacle-rectangle"
+        }
+    ],
+
+    "mines": [
+        {
+            "x": 675,
+            "y": 180,
+            "mineRadius": 35,
+            "warningRadius": 250,
+            "activationRadius": 60,
+            "damageRadius": 150,
+            "explosionDelayMs": 1000
+        },
+        {
+            "x": 1115,
+            "y": 160,
+            "mineRadius": 35,
+            "warningRadius": 250,
+            "activationRadius": 60,
+            "damageRadius": 150,
+            "explosionDelayMs": 1000
+        },
+        {
+            "x": 920,
+            "y": 355,
+            "mineRadius": 35,
+            "warningRadius": 250,
+            "activationRadius": 60,
+            "damageRadius": 150,
+            "explosionDelayMs": 1000
+        },
+        {
+            "x": 1300,
+            "y": 925,
+            "mineRadius": 35,
+            "warningRadius": 250,
+            "activationRadius": 60,
+            "damageRadius": 150,
+            "explosionDelayMs": 1000
+        },
+        {
+            "x": 1220,
+            "y": 1340,
+            "mineRadius": 35,
+            "warningRadius": 250,
+            "activationRadius": 60,
+            "damageRadius": 150,
+            "explosionDelayMs": 1000
+        },
+        {
+            "x": 1080,
+            "y": 1450,
+            "mineRadius": 35,
+            "warningRadius": 250,
+            "activationRadius": 60,
+            "damageRadius": 150,
+            "explosionDelayMs": 1000
+        },
+        {
+            "x": 425,
+            "y": 1115,
+            "mineRadius": 35,
+            "warningRadius": 300,
+            "activationRadius": 80,
+            "damageRadius": 80,
+            "explosionDelayMs": 200
+        }
+    ]
+}

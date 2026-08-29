@@ -1,0 +1,52 @@
+{
+    "name": "First testing level",
+    "configuration-version": 1,
+    "roller-radius": 50,
+
+    "height": 500,
+    "width": 500,
+
+    "spawnPoint": {
+        "x": 100,
+        "y": 100
+    },
+
+    "exitPoint": {
+        "x": 80,
+        "y": 400,
+        "exitRadius": 60,
+        "activeRadius": 30
+    },
+
+    "keys": [
+        {
+            "x": 30,
+            "y": 30
+        },
+
+        {
+            "x": 450,
+            "y": 200
+        }
+    ],
+
+    "obstacles": [
+        {
+            "x": 350,
+            "y": 150,
+            "radius": 50,
+            "type": "obstacle-circle",
+            "damage": true
+        },
+
+        {
+            "x": 375,
+            "y": 325,
+            "width": 100,
+            "height": 175,
+            "borderRadius": 25,
+            "angle": 35,
+            "type": "obstacle-rectangle"
+        }
+    ]
+}

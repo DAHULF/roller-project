@@ -1,0 +1,1653 @@
+/* Map global variables */
+:root {
+    --layer-game-map: 10;
+    --layer-camera: 20;
+    --layer-game: 50;
+
+    --game-map-bg: rgb(0 40 101);
+    --game-map-bg-light: rgb(0 125 178 / 0.035);
+    --game-map-border: rgb(8 176 192 / 0.75);
+
+    --game-map-inset-shadow: 
+        inset 0 0 56px rgb(0 128 183 / 0.2),
+        inset 0 0 100px rgb(0 16 32 / 0.35);
+
+    --game-map-frame: rgb(8 176 192);
+    --game-map-glow: rgb(16 208 216 / 0.45);
+    --game-map-glow-light: rgb(0 112 160 / 0.3);
+
+    --game-map-accent: rgb(16 208 216);
+
+    --key-accent: rgb(16 208 216);
+
+    --obstacle-bg-top: rgb(0 61 88 / 0.96);
+    --obstacle-bg-bottom: rgb(0 34 65 / 0.98);
+
+    --obstacle-line: rgb(8 176 192 / 0.72);
+    --obstacle-line-bright: rgb(92 222 228 / 0.75);
+    --obstacle-line-muted: rgb(0 112 160 / 0.42);
+    --obstacle-dot: rgb(235 79 96 / 15%);
+    --obstacle-glow: rgb(211 48 71 / 25%);
+}
+
+.game {
+    z-index: var(--layer-game);
+    touch-action: none;
+}
+
+.game,
+.game * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* Game map options */
+/* ================ */
+.map {
+    position: relative;
+
+    z-index: var(--layer-game-map);
+
+    box-sizing: content-box;
+    background-color: var(--game-map-bg);
+    border: 1px solid var(--game-map-border);
+
+    background-image:
+        radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgb(0 8 20 / 0.7) 100%
+        ),
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            rgb(0 125 178 / 0.012) 24px,
+            var(--game-map-bg-light) 64px,
+            rgb(0 125 178 / 0.012) 104px,
+            transparent 144px
+        ),
+
+        radial-gradient(
+            circle,
+            rgb(16 208 216 / 0.14) 0 1px,
+            transparent 1.5px
+        );
+
+    background-size:
+        100% 100%,
+        auto,
+        32px 32px;
+    
+    box-shadow: var(--game-map-inset-shadow);
+
+    will-change: transform;
+}
+
+.map::before {
+    content: "";
+
+    position: absolute;
+    inset: -12px;
+
+    border: 1px solid var(--game-map-frame);
+    
+    clip-path: polygon(
+        18px 0,
+        calc(100% - 18px) 0,
+        100% 18px,
+        100% calc(100% - 18px),
+        calc(100% - 18px) 100%,
+        18px 100%,
+        0 calc(100% - 18px),
+        0 18px
+    );
+
+    filter:
+        drop-shadow(0 0 3px var(--game-map-glow))
+        drop-shadow(0 0 9px var(--game-map-glow-light));
+}
+
+.map::after {
+    content: "";
+
+    position: absolute;
+    inset: -16px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--game-map-accent) 15% 35%,
+            transparent 35% 65%,
+            var(--game-map-accent) 65% 85%,
+            transparent 85%
+        )
+        top / 100% 3px no-repeat,
+
+        linear-gradient(
+            to bottom,
+            transparent 0 17%,
+            var(--game-map-accent) 17% 33%,
+            transparent 33% 66%,
+            var(--game-map-accent) 66% 95%,
+            transparent 95%
+        )
+        right / 3px 100% no-repeat,
+
+        linear-gradient(
+            90deg,
+            transparent 0 25%,
+            var(--game-map-frame) 25% 42%,
+            transparent 42% 58%,
+            var(--game-map-frame) 58% 75%,
+            transparent 75%
+        )
+        bottom / 100% 2px no-repeat,
+        
+        linear-gradient(
+            to bottom,
+            transparent 0 15%,
+            var(--game-map-frame) 15% 62%,
+            transparent 62% 77%,
+            var(--game-map-frame) 77%
+        )
+        left / 3px 100% no-repeat;
+
+    filter: drop-shadow(0 0 5px var(--game-map-glow));
+}
+
+/* Roller options */
+/* ============== */
+.roller {
+    --roller-bg: rgb(0 18 44);
+    --roller-bg-light: rgb(0 72 96 / 0.45);
+
+    --roller-line-muted: rgb(0 112 160 / 0.7);
+    --roller-line: rgb(8 176 192);
+    --roller-accent: rgb(16 208 216);
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    will-change: transform;
+}
+
+.roller.centering-at-exit {
+    transition:
+        transform
+        0.35s
+        cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.roller-visual {
+    position: absolute;
+    inset: 0;
+
+    box-sizing: border-box;
+
+    border: 2px solid var(--roller-line);
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            var(--roller-bg-light),
+            transparent 60%
+        ),
+        var(--roller-bg);
+
+    box-shadow:
+        inset 0 0 12px rgb(16 208 216 / 0.2),
+        inset 0 0 30px rgb(0 8 20 / 0.65),
+        0 0 5px rgb(16 208 216 / 0.65),
+        0 0 14px rgb(0 112 160 / 0.4);
+
+}
+
+.roller-visual::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(var(--roller-line) 0 0)
+        center top / 1px 15% no-repeat,
+
+        linear-gradient(var(--roller-line) 0 0)
+        center bottom / 1px 15% no-repeat,
+
+        linear-gradient(var(--roller-line) 0 0)
+        left center / 15% 1px no-repeat,
+
+        linear-gradient(var(--roller-line) 0 0)
+        right center / 15% 1px no-repeat;
+
+    opacity: 0.7;
+
+    animation: roller-parts-rotation 10s linear infinite reverse;
+}
+
+.roller-visual::after {
+    content: "";
+
+    position: absolute;
+    inset: 5%;
+
+    border-radius: 50%;
+    pointer-events: none;
+
+    background:
+        repeating-conic-gradient(
+            var(--roller-accent) 0 26deg,
+            transparent 26deg 60deg
+        );
+
+    mask:
+        radial-gradient(
+            circle,
+            transparent 0 65%,
+            black 65% 100%
+        );
+
+    opacity: 0.85;
+
+    animation: roller-parts-rotation 6.5s linear infinite;
+}
+
+.roller.key-collected .roller-visual::before {
+    animation:
+        roller-parts-rotation 10s linear infinite reverse,
+        roller-key-spin-reverse 1.4s ease-in-out,
+        roller-key-parts-flash 1.4s ease-in-out;
+}
+
+.roller.key-collected .roller-visual::after {
+    animation:
+        roller-parts-rotation 6.5s linear infinite,
+        roller-key-spin 1.4s ease-in-out,
+        roller-key-parts-flash 1.4s ease-in-out;
+}
+
+.roller.key-collected .roller-visual {
+    animation:
+        roller-key-border-flash
+        1.4s
+        ease-in-out;
+}
+
+.roller-ring,
+.roller-core {
+    position: absolute;
+
+    inset: 0;
+    margin: auto;
+
+    border-radius: 50%;
+
+    will-change: transform;
+}
+
+.roller-ring-outer {
+  width: 76%;
+  aspect-ratio: 1;
+
+  border: 1px dashed var(--roller-line-muted);
+
+  box-shadow:
+    inset 0 0 8px rgb(8 176 192 / 0.12),
+    0 0 5px rgb(8 176 192 / 0.18);
+}
+
+.roller-ring-middle {
+  width: 54%;
+  aspect-ratio: 1;
+
+  border: 1px solid rgb(8 176 192 / 0.65);
+
+  outline: 1px dashed rgb(0 112 160 / 0.55);
+  outline-offset: 4px;
+
+  box-shadow:
+    0 0 6px rgb(16 208 216 / 0.2);
+}
+
+.roller-ring-inner {
+  width: 30%;
+  aspect-ratio: 1;
+
+  border: 1px solid var(--roller-line);
+
+  background:
+    radial-gradient(
+      circle,
+      rgb(16 208 216 / 0.12),
+      transparent 65%
+    );
+
+  box-shadow:
+    inset 0 0 6px rgb(16 208 216 / 0.25),
+    0 0 7px rgb(16 208 216 / 0.25);
+}
+
+.roller-core {
+  width: 12%;
+  aspect-ratio: 1;
+
+  background-color: var(--roller-accent);
+
+  border: 1px solid rgb(180 248 255 / 0.85);
+
+  box-shadow:
+    0 0 4px rgb(180 248 255 / 0.9),
+    0 0 10px rgb(16 208 216 / 0.85),
+    0 0 18px rgb(0 112 160 / 0.65);
+}
+
+.roller.destroying {
+  pointer-events: none;
+}
+
+.roller.destroying .roller-visual {
+  animation: roller-destruction 0.8s ease-out forwards;
+}
+
+.roller.destroying .roller-core {
+  z-index: 10;
+  animation: roller-core-explosion 0.8s cubic-bezier(0.3, 0, 0.7, 1) forwards;
+}
+
+.roller.escaping {
+    pointer-events: none;
+}
+
+.roller.escaping .roller-visual {
+    animation:
+        roller-escape
+        1.8s
+        cubic-bezier(0.42, 0, 0.7, 1)
+        forwards;
+}
+
+.roller.escaping .roller-visual::before {
+    animation:
+        roller-parts-rotation 10s linear infinite reverse,
+        roller-escape-spin-reverse 0.55s linear infinite,
+        roller-escape-flash 0.65s ease-in-out infinite;
+}
+
+.roller.escaping .roller-visual::after {
+    animation:
+        roller-parts-rotation 6.5s linear infinite,
+        roller-escape-spin 0.4s linear infinite,
+        roller-escape-flash 0.65s ease-in-out infinite;
+}
+
+.roller.escaping .roller-ring {
+    animation:
+        roller-escape-ring-flash
+        0.65s
+        ease-in-out
+        infinite;
+}
+
+@keyframes roller-core-explosion {
+  0% {
+    scale: 1;
+    filter: brightness(1);
+    opacity: 1;
+  }
+
+  18% {
+    scale: 0.7;
+    filter: brightness(1.8);
+  }
+
+  65% {
+    scale: 5;
+    filter: brightness(2.2);
+    box-shadow:
+      0 0 12px rgb(132 244 255 / 90%),
+      0 0 28px rgb(17 209 224 / 75%);
+  }
+
+  85% {
+    scale: 9;
+    opacity: 1;
+  }
+
+  100% {
+    scale: 11;
+    filter: brightness(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes roller-destruction {
+  0%,
+  70% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+    filter: brightness(1.8);
+  }
+
+  100% {
+    opacity: 0;
+    filter: brightness(2.4);
+  }
+}
+
+@keyframes roller-parts-rotation {
+    0% {
+        transform: rotate(0);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes roller-key-spin {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes roller-key-spin-reverse {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: -360deg;
+    }
+}
+
+@keyframes roller-key-parts-flash {
+    0%,
+    100% {
+        filter:
+            brightness(1)
+            drop-shadow(0 0 0 transparent);
+    }
+
+    35% {
+        filter:
+            brightness(1.55)
+            drop-shadow(0 0 5px rgb(180 248 255 / 0.75))
+            drop-shadow(0 0 10px rgb(16 208 216 / 0.55));
+    }
+}
+
+@keyframes roller-key-border-flash {
+    0%,
+    100% {
+        border-color: var(--roller-line);
+
+        box-shadow:
+            inset 0 0 12px rgb(16 208 216 / 0.2),
+            inset 0 0 30px rgb(0 8 20 / 0.65),
+            0 0 5px rgb(16 208 216 / 0.65),
+            0 0 14px rgb(0 112 160 / 0.4);
+    }
+
+    35% {
+        border-color: rgb(180 248 255);
+
+        box-shadow:
+            inset 0 0 16px rgb(180 248 255 / 0.32),
+            inset 0 0 30px rgb(0 8 20 / 0.55),
+            0 0 8px rgb(180 248 255 / 0.9),
+            0 0 22px rgb(16 208 216 / 0.7);
+    }
+}
+
+@keyframes roller-escape-spin {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes roller-escape-spin-reverse {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: -360deg;
+    }
+}
+
+@keyframes roller-escape-flash {
+    0%,
+    100% {
+        filter:
+            brightness(1.15)
+            drop-shadow(0 0 3px rgb(16 208 216 / 45%));
+    }
+
+    50% {
+        filter:
+            brightness(1.9)
+            drop-shadow(0 0 7px rgb(180 248 255 / 85%))
+            drop-shadow(0 0 14px rgb(16 208 216 / 65%));
+    }
+}
+
+@keyframes roller-escape-ring-flash {
+    0%,
+    100% {
+        filter: brightness(1);
+        opacity: 1;
+    }
+
+    50% {
+        filter: brightness(1.75);
+        opacity: 0.85;
+    }
+}
+
+@keyframes roller-escape {
+    0%,
+    38% {
+        scale: 1;
+        opacity: 1;
+        filter: brightness(1);
+    }
+
+    48% {
+        scale: 1.06;
+        filter: brightness(1.55);
+    }
+
+    100% {
+        scale: 0.02;
+        opacity: 0;
+        filter: brightness(2.3);
+    }
+}
+
+/* Key options */
+/* =========== */
+.key,
+.camera-keys-counter-icon {
+    border-radius: 100%;
+    background-color: var(--key-accent);
+    border: 1px solid rgb(180 248 255 / 0.85);
+
+    box-shadow:
+        0 0 4px rgb(180 248 255 / 0.9),
+        0 0 10px rgb(16 208 216 / 0.85),
+        0 0 18px rgb(0 112 160 / 0.65);
+}
+
+.key {
+    position: absolute;
+}
+
+.key::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: 100%;
+    background-image:
+        radial-gradient(
+            circle at center,
+            transparent,
+            var(--key-accent) 80%
+        );
+
+    animation: key-outline-pulse 3s ease-out infinite;
+}
+
+.key::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    opacity: 0.75;
+    border-radius: 100%;
+    background-color: var(--key-accent);
+    animation: key-pulse 3s linear infinite;
+}
+
+@keyframes key-pulse {
+    0% {
+        transform: none;
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: none;
+    }
+}
+
+@keyframes key-outline-pulse {
+    0% {
+        transform: none;
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* Exit point options */
+/* ================== */
+.exit-point {
+    --exit-accent: rgb(16 208 216);
+    --exit-accent-bright: rgb(180 248 255);
+    --exit-accent-muted: rgb(0 112 160 / 0.7);
+
+    --exit-frame-bg: rgb(0 48 72 / 0.75);
+    --exit-field-bg: rgb(0 18 44 / 0.96);
+
+    position: absolute;
+
+    border: 2px solid var(--exit-accent-muted);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            var(--exit-field-bg) 0 var(--exit-active-radius),
+            var(--exit-frame-bg)
+                calc(var(--exit-active-radius) + 1px)
+        );
+
+    filter:
+        hue-rotate(0deg)
+        saturate(1)
+        brightness(1)
+        drop-shadow(0 0 3px rgb(16 208 216 / 0.55))
+        drop-shadow(0 0 9px rgb(0 112 160 / 0.35));
+
+    transition:
+        filter 0.5s ease-in-out,
+        opacity 0.25s ease-in-out;
+}
+
+.exit-point::before {
+    content: "";
+
+    position: absolute;
+    inset: 2px;
+
+    border-radius: inherit;
+    pointer-events: none;
+
+    background:
+        repeating-conic-gradient(
+            from -6deg,
+            var(--exit-accent-bright) 0 4deg,
+            var(--exit-accent) 4deg 11deg,
+            transparent 11deg 17deg,
+            var(--exit-accent-muted) 17deg 21deg,
+            transparent 21deg 40deg
+        );
+
+    mask:
+        radial-gradient(
+            circle closest-side,
+            transparent 0 82%,
+            black 86%
+        );
+
+    opacity: 0.9;
+
+    animation: exit-frame-rotation 32s linear infinite;
+}
+
+.exit-point::after {
+    content: "";
+
+    position: absolute;
+
+    inset:
+        calc(
+            50% - var(--exit-active-radius) - 3px
+        );
+
+    border: 2px solid var(--exit-accent);
+    border-radius: inherit;
+    pointer-events: none;
+
+    opacity: 0.8;
+
+    box-shadow:
+        inset 0 0 5px rgb(16 208 216 / 0.3),
+        0 0 4px rgb(180 248 255 / 0.65),
+        0 0 9px rgb(16 208 216 / 0.55);
+
+    animation: exit-inner-pulse 5.6s ease-in-out infinite;
+}
+
+.exit-point-field {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: calc(var(--exit-active-radius) * 2);
+    aspect-ratio: 1;
+
+    translate: -50% -50%;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgb(0 72 96 / 0.42),
+            rgb(0 30 58 / 0.65) 45%,
+            rgb(0 12 32 / 0.95) 100%
+        );
+
+    pointer-events: none;
+}
+
+.exit-point-ring {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: var(--ring-size);
+    aspect-ratio: 1;
+
+    translate: -50% -50%;
+
+    border: 1px solid rgb(16 208 216 / 0.22);
+    border-radius: 50%;
+
+    opacity: 0.25;
+
+    animation:
+        exit-ring-pulse
+        3.8s
+        ease-in-out
+        calc((var(--ring-max) - var(--ring-index)) * 0.3s)
+        infinite
+        both;
+}
+
+.exit-point.warning {
+    filter:
+        hue-rotate(180deg)
+        saturate(1.15)
+        brightness(0.92)
+        drop-shadow(0 0 3px rgb(210 70 82 / 0.4))
+        drop-shadow(0 0 10px rgb(130 24 42 / 0.3));
+
+    animation:
+        exit-warning-pulse
+        1.4s
+        ease-in-out
+        infinite;
+}
+
+.exit-point.activated {
+    animation:
+        exit-activation-glow
+        0.7s
+        ease-in-out
+        infinite;
+}
+
+.exit-point.activated::before {
+    animation:
+        exit-frame-rotation 32s linear infinite,
+        exit-activation-spin 0.9s linear infinite;
+}
+
+.exit-point.activated::after {
+    animation:
+        exit-inner-pulse
+        0.55s
+        ease-in-out
+        infinite;
+}
+
+.exit-point.activated .exit-point-ring {
+    animation-duration: 0.8s;
+
+    animation-delay:
+        calc(var(--ring-index) * 0.08s);
+}
+
+@keyframes exit-frame-rotation {
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes exit-inner-pulse {
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes exit-ring-pulse {
+    0%,
+    12%,
+    100% {
+        border-color: rgb(16 208 216 / 0.18);
+        box-shadow: none;
+        opacity: 0.2;
+    }
+
+    24% {
+        border-color: var(--exit-accent-bright);
+
+        box-shadow:
+            0 0 4px rgb(180 248 255 / 0.75),
+            0 0 9px rgb(16 208 216 / 0.65),
+            inset 0 0 5px rgb(16 208 216 / 0.25);
+
+        opacity: 1;
+    }
+
+    42% {
+        border-color: rgb(16 208 216 / 0.28);
+        box-shadow: 0 0 4px rgb(16 208 216 / 0.2);
+        opacity: 0.3;
+    }
+}
+
+@keyframes exit-warning-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.82;
+    }
+}
+
+@keyframes exit-activation-spin {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes exit-activation-glow {
+    0%,
+    100% {
+        filter:
+            brightness(1.15)
+            drop-shadow(0 0 5px rgb(16 208 216 / 65%))
+            drop-shadow(0 0 12px rgb(0 112 160 / 45%));
+    }
+
+    50% {
+        filter:
+            brightness(1.65)
+            drop-shadow(0 0 9px rgb(180 248 255 / 85%))
+            drop-shadow(0 0 22px rgb(16 208 216 / 65%));
+    }
+}
+
+/* Mines options */
+/* ============= */
+.mine {
+    --mine-danger: 0;
+    --mine-progress: 1;
+    --mine-blast-opacity: 0;
+    --mine-pulse-duration: 1.6s;
+    --mine-rotation-duration: 18s;
+    --mine-color: 8 176 192;
+    --mine-bright-color: 180 248 255;
+    --mine-border-width: 2px;
+    --mine-inner-ring-width: 6px;
+    --mine-core-border-width: 1px;
+
+    --mine-accent: rgb(var(--mine-color));
+    --mine-accent-bright: rgb(var(--mine-bright-color));
+
+    position: absolute;
+
+    width: calc(var(--mine-radius) * 2);
+    aspect-ratio: 1;
+
+    pointer-events: none;
+}
+
+.mine-blast-zone {
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 50%;
+
+    width: calc(var(--damage-radius) * 2);
+    aspect-ratio: 1;
+
+    translate: -50% -50%;
+
+    border:
+        1px
+        solid
+        rgb(var(--mine-color) / 0.72);
+    border-radius: 50%;
+
+    opacity: var(--mine-blast-opacity);
+
+    background:
+        radial-gradient(
+            circle,
+            transparent 0 82%,
+            rgb(var(--mine-color) / 0.055) 100%
+        );
+
+    box-shadow:
+        inset 0 0 12px
+            rgb(var(--mine-color) / 0.08),
+        0 0 8px
+            rgb(var(--mine-color) / 0.2);
+
+    transition:
+        opacity 0.12s linear,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.mine-blast-zone::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    opacity: 0;
+
+    background:
+        radial-gradient(
+            circle,
+            rgb(255 226 230 / 0.76) 0 9%,
+            rgb(255 158 168 / 0.62) 24%,
+            rgb(235 79 96 / 0.42) 58%,
+            rgb(194 43 65 / 0.22) 82%,
+            rgb(122 24 45 / 0.12) 100%
+        );
+
+    box-shadow:
+        inset 0 0 24px rgb(255 196 204 / 0.42),
+        inset 0 0 60px rgb(235 79 96 / 0.34),
+        0 0 18px rgb(235 79 96 / 0.32);
+
+    pointer-events: none;
+}
+
+.mine-body {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+
+    border:
+        var(--mine-border-width)
+        solid
+        rgb(var(--mine-color) / 0.64);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 42% 34%,
+            rgb(0 72 96 / 0.34),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle,
+            rgb(0 32 58 / 0.96) 0 37%,
+            rgb(var(--mine-color) / 0.24) 38% 41%,
+            rgb(0 18 44 / 0.98) 42% 67%,
+            rgb(var(--mine-color) / 0.2) 68% 72%,
+            rgb(0 12 32 / 0.98) 73% 100%
+        );
+
+    box-shadow:
+        inset 0 0 10px rgb(0 8 20 / 0.9),
+        inset 0 0 22px
+            rgb(var(--mine-color) / 0.18),
+        0 0 5px
+            rgb(var(--mine-color) / 0.42);
+
+    transition:
+        border-color 0.14s linear,
+        box-shadow 0.14s linear;
+}
+
+.mine-progress {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    animation:
+        mine-progress-rotation
+        var(--mine-rotation-duration)
+        linear
+        infinite;
+}
+
+.mine-progress-segment {
+    fill: none;
+    stroke: var(--mine-accent-bright);
+    stroke-width: 10;
+    stroke-linecap: butt;
+    stroke-dasharray:
+        var(--mine-progress-length)
+        100;
+
+    transform:
+        rotate(
+            calc(-90deg + var(--segment-angle))
+        );
+    transform-origin: 50% 50%;
+
+    filter:
+        drop-shadow(
+            0 0 2px
+            rgb(var(--mine-color) / 0.75)
+        );
+
+    transition:
+        stroke 0.14s linear,
+        stroke-dasharray 0.06s linear;
+}
+
+.mine-inner-ring {
+    position: absolute;
+    z-index: 2;
+    inset: 27%;
+
+    border:
+        var(--mine-inner-ring-width)
+        solid
+        rgb(var(--mine-bright-color) / 0.62);
+    border-radius: 50%;
+
+    box-shadow:
+        inset 0 0 6px rgb(0 8 20 / 0.75),
+        0 0 6px
+            rgb(var(--mine-color) / 0.36);
+}
+
+.mine-core {
+    position: absolute;
+    z-index: 4;
+    inset: 39%;
+
+    border:
+        var(--mine-core-border-width)
+        solid
+        var(--mine-accent-bright);
+    border-radius: 50%;
+
+    background-color: var(--mine-accent);
+
+    box-shadow:
+        0 0 5px var(--mine-accent-bright),
+        0 0 12px
+            rgb(var(--mine-color) / 0.72);
+}
+
+.mine.warning .mine-body {
+    animation:
+        mine-warning-pulse
+        var(--mine-pulse-duration)
+        ease-in-out
+        infinite;
+}
+
+.mine.activated .mine-body {
+    animation: mine-activated-pulse 0.32s ease-in-out infinite;
+}
+
+.mine.activated .mine-blast-zone {
+    border-color: rgb(255 82 104 / 0.96);
+
+    background:
+        radial-gradient(
+            circle,
+            rgb(245 52 76 / 0.025) 0 58%,
+            rgb(245 52 76 / 0.09) 78%,
+            rgb(255 82 104 / 0.2) 100%
+        );
+
+    box-shadow:
+        inset 0 0 18px rgb(245 52 76 / 0.16),
+        inset 0 0 44px rgb(122 24 45 / 0.12),
+        0 0 7px rgb(255 82 104 / 0.68),
+        0 0 18px rgb(235 79 96 / 0.38);
+
+    animation:
+        mine-blast-zone-warning
+        0.62s
+        ease-in-out
+        infinite;
+}
+
+.mine.activated .mine-inner-ring,
+.mine.activated .mine-core {
+    animation:
+        mine-activation-pop
+        0.42s
+        cubic-bezier(0.2, 0.9, 0.28, 1.35)
+        both;
+}
+
+.mine.exploded .mine-body {
+    animation: mine-detonation 0.3s ease-out forwards;
+}
+
+.mine.exploded .mine-blast-zone {
+    animation: mine-blast-fade 0.4s ease-out forwards;
+}
+
+.mine.exploded .mine-blast-zone::before {
+    animation:
+        mine-damage-zone-flash
+        0.42s
+        cubic-bezier(0.16, 0.72, 0.28, 1)
+        forwards;
+}
+
+@keyframes mine-progress-rotation {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: -360deg;
+    }
+}
+
+@keyframes mine-warning-pulse {
+    0%,
+    100% {
+        filter: brightness(0.86);
+    }
+
+    50% {
+        filter:
+            brightness(1.45)
+            drop-shadow(0 0 7px var(--mine-accent));
+    }
+}
+
+@keyframes mine-activated-pulse {
+    0%,
+    100% {
+        filter:
+            brightness(1.05)
+            drop-shadow(0 0 5px var(--mine-accent));
+    }
+
+    50% {
+        filter:
+            brightness(1.65)
+            drop-shadow(0 0 11px var(--mine-accent-bright));
+    }
+}
+
+@keyframes mine-blast-zone-warning {
+    0%,
+    100% {
+        filter: brightness(0.9);
+    }
+
+    50% {
+        filter: brightness(1.45);
+    }
+}
+
+@keyframes mine-activation-pop {
+    0% {
+        scale: 1;
+    }
+
+    38% {
+        scale: 1.48;
+    }
+
+    100% {
+        scale: 1.1;
+    }
+}
+
+@keyframes mine-detonation {
+    0% {
+        scale: 1;
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+
+    45% {
+        scale: 1.22;
+        filter: brightness(2.2);
+    }
+
+    100% {
+        scale: 0.15;
+        opacity: 0;
+        filter: brightness(2.8);
+    }
+}
+
+@keyframes mine-blast-fade {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+        scale: 1.025;
+    }
+}
+
+@keyframes mine-damage-zone-flash {
+    0% {
+        opacity: 1;
+        filter: brightness(2.2);
+    }
+
+    16% {
+        opacity: 0.92;
+        filter: brightness(1.65);
+    }
+
+    100% {
+        opacity: 0;
+        filter: brightness(1);
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .mine-progress-segment {
+        filter: none;
+    }
+
+    .mine.warning .mine-body {
+        animation:
+            mine-mobile-warning-pulse
+            var(--mine-pulse-duration)
+            ease-in-out
+            infinite;
+    }
+
+    .mine.activated .mine-body {
+        animation:
+            mine-mobile-activated-pulse
+            0.32s
+            ease-in-out
+            infinite;
+
+        will-change: opacity;
+    }
+
+    .mine.activated .mine-blast-zone {
+        box-shadow:
+            inset 0 0 16px rgb(245 52 76 / 0.13),
+            0 0 8px rgb(235 79 96 / 0.34);
+
+        animation:
+            mine-mobile-blast-zone-warning
+            0.62s
+            ease-in-out
+            infinite;
+
+        will-change: opacity;
+    }
+
+    .mine.exploded .mine-body {
+        animation:
+            mine-mobile-detonation
+            0.3s
+            ease-out
+            forwards;
+
+        will-change: scale, opacity;
+    }
+
+    .mine.exploded .mine-blast-zone::before {
+        box-shadow:
+            inset 0 0 28px rgb(235 79 96 / 0.25),
+            0 0 10px rgb(235 79 96 / 0.22);
+
+        animation:
+            mine-mobile-damage-zone-flash
+            0.42s
+            ease-out
+            forwards;
+
+        will-change: opacity;
+    }
+}
+
+@keyframes mine-mobile-warning-pulse {
+    0%,
+    100% {
+        opacity: 0.82;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes mine-mobile-activated-pulse {
+    0%,
+    100% {
+        opacity: 0.86;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes mine-mobile-blast-zone-warning {
+    0%,
+    100% {
+        opacity: 0.72;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes mine-mobile-detonation {
+    0% {
+        scale: 1;
+        opacity: 1;
+    }
+
+    45% {
+        scale: 1.22;
+        opacity: 1;
+    }
+
+    100% {
+        scale: 0.15;
+        opacity: 0;
+    }
+}
+
+@keyframes mine-mobile-damage-zone-flash {
+    0% {
+        opacity: 1;
+    }
+
+    16% {
+        opacity: 0.88;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Obstacles options */
+/* ================= */
+.obstacle {
+    position: absolute;
+
+    overflow: hidden;
+
+    border: 2px solid var(--obstacle-line);
+
+    background:
+        radial-gradient(
+            circle,
+            rgb(16 208 216 / 0.15) 0 1px,
+            transparent 1.5px
+        )
+        10px 10px / 30px 30px,
+
+        linear-gradient(
+            145deg,
+            rgb(0 125 150 / 0.22),
+            transparent 42%
+        ),
+
+        linear-gradient(
+            to bottom,
+            var(--obstacle-bg-top),
+            var(--obstacle-bg-bottom)
+        );
+
+    box-shadow:
+        inset 0 0 0 3px rgb(0 8 20 / 0.4),
+        inset 0 0 14px rgb(16 208 216 / 0.1),
+        inset 0 0 28px rgb(0 8 20 / 0.42);
+}
+
+.obstacle::before {
+    content: "";
+
+    position: absolute;
+    inset: 5px;
+
+    border: 1px solid var(--obstacle-line-muted);
+    border-radius: inherit;
+
+    box-shadow:
+        inset 0 0 8px rgb(16 208 216 / 0.1);
+
+    pointer-events: none;
+}
+
+.obstacle-damage {
+  --obstacle-bg-top: rgb(75 22 39 / 96%);
+  --obstacle-bg-bottom: rgb(34 10 24 / 98%);
+  --obstacle-line: rgb(194 63 82 / 78%);
+  --obstacle-line-bright: rgb(238 122 135 / 82%);
+  --obstacle-line-muted: rgb(122 39 58 / 52%);
+  --obstacle-dot: rgb(235 79 96 / 15%);
+  --obstacle-glow: rgb(211 48 71 / 25%);
+
+  animation: danger-shadow-pulse 4.4s ease-in-out infinite;
+}
+
+.obstacle-damage::before {
+  animation: danger-pulse 2.2s ease-in-out infinite;
+}
+
+.obstacle-circle {
+    border-radius: 50%;
+}
+
+@keyframes danger-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    filter: brightness(0.9);
+  }
+
+  50% {
+    opacity: 0.9;
+    filter: brightness(1.35);
+  }
+}
+
+@keyframes danger-shadow-pulse {
+    0%,
+  100% {
+    filter:
+    drop-shadow(0 0 5px var(--obstacle-line-bright));
+  }
+
+  50% {
+    filter:
+    drop-shadow(0 0 10px var(--obstacle-line-bright));
+  }
+}
+
+/* Camera options */
+.camera {
+    position: fixed;
+    inset: 0;
+    z-index: var(--layer-camera);
+
+    touch-action: none;
+}
+
+.camera-keys-counter {
+    --counter-bg: rgb(0 18 44 / 0.9);
+    --counter-line: rgb(8 176 192 / 0.68);
+    --counter-line-muted: rgb(0 112 160 / 0.42);
+    --counter-accent: rgb(16 208 216);
+    --counter-accent-bright: rgb(180 248 255);
+
+    position: absolute;
+    right: clamp(14px, 2.5vw, 28px);
+    bottom: clamp(14px, 2.5vw, 28px);
+
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    align-items: center;
+    gap: 0.45rem;
+
+    min-width: 7.25rem;
+    padding: 0.65rem 0.85rem;
+
+    border: 1px solid var(--counter-line);
+
+    color: rgb(190 225 232);
+    background:
+        linear-gradient(
+            120deg,
+            rgb(0 112 160 / 0.2),
+            transparent 48%
+        ),
+        var(--counter-bg);
+
+    clip-path:
+        polygon(
+            8px 0,
+            100% 0,
+            100% calc(100% - 8px),
+            calc(100% - 8px) 100%,
+            0 100%,
+            0 8px
+        );
+
+    box-shadow:
+        inset 0 0 12px rgb(16 208 216 / 0.08),
+        inset 3px 0 var(--counter-line-muted);
+
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+
+    pointer-events: none;
+
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 0.5rem;
+
+    transition:
+        opacity 0.2s ease,
+        translate 0.2s ease,
+        visibility 0s linear 0.2s;
+}
+
+.game.game-running .camera-keys-counter {
+    opacity: 1;
+    visibility: visible;
+    translate: 0;
+    transition-delay: 0s;
+}
+
+.camera-keys-counter::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    right: 12%;
+
+    width: 34%;
+    height: 1px;
+
+    background-color: var(--counter-accent);
+    opacity: 0.75;
+}
+
+.camera-keys-counter-icon {
+    position: relative;
+
+    width: 12px;
+    aspect-ratio: 1;
+
+    margin-right: 0.25rem;
+}
+
+.camera-keys-counter-current {
+    color: var(--counter-accent-bright);
+    text-shadow: 0 0 5px rgb(16 208 216 / 0.4);
+}
+
+.camera-keys-counter-separator {
+    color: var(--counter-line);
+    font-weight: 400;
+}
+
+.camera-keys-counter-maximum {
+    color: rgb(135 185 196);
+}
+
+.game.paused,
+.game.paused *,
+.game.paused::before,
+.game.paused::after,
+.game.paused *::before,
+.game.paused *::after {
+    animation-play-state: paused !important;
+}

@@ -1,0 +1,125 @@
+{
+    "name": "First steps",
+    "configuration-version": 1,
+    "roller-radius": 50,
+
+    "height": 1500,
+    "width": 1000,
+
+    "spawnPoint": {
+        "x": 100,
+        "y": 100
+    },
+
+    "exitPoint": {
+        "x": 850,
+        "y": 1350,
+        "exitRadius": 60,
+        "activeRadius": 30
+    },
+
+    "keys": [
+        {
+            "x": 120,
+            "y": 630
+        },
+
+        {
+            "x": 450,
+            "y": 200
+        },
+
+        {
+            "x": 950,
+            "y": 1000
+        }
+    ],
+
+    "obstacles": [
+        {
+            "x": 320,
+            "y": 120,
+            "width": 100,
+            "height": 220,
+            "borderRadius": 15,
+            "type": "obstacle-rectangle"
+        },
+
+        {
+            "x": 400,
+            "y": 310,
+            "width": 120,
+            "height": 50,
+            "borderRadius": 5,
+            "type": "obstacle-rectangle"
+        },
+
+        {
+            "x": 150,
+            "y": 500,
+            "width": 150,
+            "height": 70,
+            "borderRadius": 5,
+            "type": "obstacle-rectangle"
+        },
+
+        {
+            "x": 300,
+            "y": 650,
+            "radius": 55,
+            "type": "obstacle-circle"
+        },
+
+        {
+            "x": 275,
+            "y": 920,
+            "width": 100,
+            "height": 300,
+            "borderRadius": 10,
+            "type": "obstacle-rectangle"
+        },
+
+        {
+            "x": 150,
+            "y": 1350,
+            "width": 100,
+            "height": 300,
+            "borderRadius": 10,
+            "angle": -45,
+            "type": "obstacle-rectangle"
+        },
+
+        {
+            "x": 580,
+            "y": 200,
+            "radius": 65,
+            "type": "obstacle-circle"
+        },
+
+        {
+            "x": 660,
+            "y": 700,
+            "radius": 75,
+            "type": "obstacle-circle"
+        },
+
+        {
+            "x": 760,
+            "y": 1050,
+            "width": 120,
+            "height": 500,
+            "borderRadius": 10,
+            "angle": 35,
+            "type": "obstacle-rectangle"
+        },
+
+        {
+            "x": 940,
+            "y": 350,
+            "width": 120,
+            "height": 600,
+            "borderRadius": 10,
+            "type": "obstacle-rectangle"
+        }
+    ]
+}
